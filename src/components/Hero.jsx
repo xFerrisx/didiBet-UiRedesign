@@ -31,6 +31,7 @@ export default function Hero() {
   }, []);
 
   useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(
       () => setIndex((i) => (i + 1) % heroSlides.length),
       8200

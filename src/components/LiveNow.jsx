@@ -145,22 +145,24 @@ export default function LiveNow() {
           <span className="live__head-odds">1 · X · 2</span>
         </div>
 
-        {feed.status === "loading" && <p className="live__empty">{t("live.loading")}</p>}
+        <div className="live__body tabpanel" key={filter}>
+          {feed.status === "loading" && <p className="live__empty">{t("live.loading")}</p>}
 
-        {rows.length === 0 && feed.status !== "loading" && (
-          <p className="live__empty">{t("live.empty")}</p>
-        )}
+          {rows.length === 0 && feed.status !== "loading" && (
+            <p className="live__empty">{t("live.empty")}</p>
+          )}
 
-        {rows.map((row) => (
-          <MatchRow
-            key={row.id}
-            row={row}
-            lang={lang}
-            t={t}
-            isSelected={isSelected}
-            toggleItem={toggleItem}
-          />
-        ))}
+          {rows.map((row) => (
+            <MatchRow
+              key={row.id}
+              row={row}
+              lang={lang}
+              t={t}
+              isSelected={isSelected}
+              toggleItem={toggleItem}
+            />
+          ))}
+        </div>
       </Reveal>
 
       <p className="feed-note">

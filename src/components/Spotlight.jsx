@@ -26,12 +26,7 @@ export default function Spotlight() {
         <div className="leagues">
           {leagues.map((league, i) => (
             <Reveal className="league" key={league.es} delay={i * 40}>
-              <span
-                className="league__bar"
-                style={{
-                  background: `linear-gradient(180deg, ${league.c1}, ${league.c2})`,
-                }}
-              />
+              <span className="league__bar" />
               <span className="league__name">{league[lang]}</span>
               <span className="league__events">
                 {league.events} {t("leagues.events")}

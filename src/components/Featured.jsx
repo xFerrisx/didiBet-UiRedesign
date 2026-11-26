@@ -72,7 +72,7 @@ export default function Featured() {
       {matches.length === 0 ? (
         <p className="feed-empty">{feed.status === "loading" ? t("live.loading") : t("featured.empty")}</p>
       ) : (
-        <div className="rail" ref={railRef}>
+        <div className="rail tabpanel" ref={railRef} key={day}>
           {matches.map((match) => {
             const probs = match.probs || impliedProbabilities(match.odds);
             const time = match.time || kickoffTime(match.start, lang);

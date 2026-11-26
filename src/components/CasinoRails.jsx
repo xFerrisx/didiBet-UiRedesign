@@ -88,7 +88,7 @@ export default function CasinoRails() {
           ))}
         </div>
 
-        <div className="rail rail--games" ref={railRef}>
+        <div className="rail rail--games tabpanel" ref={railRef} key={tab}>
           {games.map((game, i) => (
             <GameTile game={game} key={game.id} index={i} />
           ))}

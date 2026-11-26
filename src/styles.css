@@ -3756,3 +3756,417 @@ svg {
     display: none;
   }
 }
+
+/* ============================================================
+   DESIGN SYSTEM v3
+   Layering, motion and restraint pass
+   - one radius scale (4–6px, pills are the only exception)
+   - hairline elevation instead of glow
+   - single accent, neutral surfaces
+   - focus-visible + active states everywhere
+   ============================================================ */
+
+:root {
+  --r-1: 4px;
+  --r-2: 6px;
+  --r-sm: 4px;
+  --r: 6px;
+  --r-lg: 6px;
+  --r-xl: 6px;
+
+  --ease: cubic-bezier(0.22, 0.68, 0.24, 1);
+  --fast: 120ms;
+  --base: 200ms;
+  --slow: 320ms;
+
+  /* one stacking scale; nothing should invent a z-index outside it */
+  --z-header: 60;
+  --z-tabbar: 65;
+  --z-fab: 70;
+  --z-scrim: 80;
+  --z-drawer: 90;
+  --z-toast: 100;
+
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.04), 0 14px 30px -24px rgba(0, 0, 0, 0.9);
+  --muted-2: #7c8ca3;
+}
+
+/* ---------- layering ---------- */
+
+.hdr {
+  z-index: var(--z-header);
+}
+
+.slip-fab {
+  z-index: var(--z-fab);
+}
+
+.scrim {
+  z-index: var(--z-scrim);
+}
+
+.slip {
+  z-index: var(--z-drawer);
+}
+
+.toast {
+  z-index: var(--z-toast);
+}
+
+@media (max-width: 880px) {
+  .bottombar {
+    z-index: var(--z-tabbar);
+  }
+}
+
+/* cards that own decorative children must seal their own stacking context,
+   otherwise negative-z layers paint behind the surface and flicker on hover */
+.hero__card,
+.game,
+.mcard,
+.promo,
+.league,
+.card,
+.jackpot,
+.boost__main,
+.combo,
+.live,
+.slip,
+.ticker {
+  isolation: isolate;
+}
+
+/* decorative layers never take clicks */
+.hero__art,
+.hero__scrim,
+.game__glow,
+.game__shape,
+.game__shine,
+.boost__ring,
+.mcard__glow,
+.jackpot__glow,
+.promo__shine,
+.ticker__fade,
+.shead__num {
+  pointer-events: none;
+}
+
+/* ---------- surface + radius ---------- */
+
+.hero__card,
+.game,
+.mcard,
+.promo,
+.jackpot,
+.card,
+.live,
+.boost__main,
+.combo,
+.slip,
+.toast,
+.feed-empty,
+.slip__item,
+.stake,
+.boost-toggle,
+.slip__sum {
+  border-radius: var(--r-2);
+}
+
+.btn,
+.btn--lg,
+.iconbtn,
+.roundbtn,
+.roundbtn--sm,
+.odd,
+.seg,
+.pill,
+.lang button,
+.btab,
+.game__badge,
+.slip__type,
+.promo__badge,
+.shead__num {
+  border-radius: var(--r-1);
+}
+
+/* ---------- restraint: hairline elevation, no neon ---------- */
+
+body {
+  background:
+    radial-gradient(1200px 620px at 80% -12%, rgba(255, 106, 0, 0.06), transparent 62%),
+    var(--bg);
+  line-height: 1.55;
+}
+
+.btn--primary,
+.btn--primary:hover,
+.btn--gold,
+.btn--gold:hover {
+  box-shadow: none;
+}
+
+.btn--primary:hover {
+  filter: brightness(1.06);
+}
+
+.btn--gold {
+  background: var(--gold);
+}
+
+.hero__card {
+  box-shadow: var(--shadow-1);
+}
+
+.game {
+  box-shadow: none;
+}
+
+.game:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.slip-fab {
+  box-shadow: var(--shadow-1);
+}
+
+.jackpot,
+.mcard:hover,
+.promo:hover {
+  box-shadow: var(--shadow-1);
+}
+
+.streak__day.is-today {
+  animation: none;
+  box-shadow: none;
+  background: var(--orange);
+}
+
+.nav__live {
+  animation: none;
+}
+
+/* neutral surfaces for the promo tiles — accent stays on the icon/CTA */
+.promo--teal,
+.promo--violet {
+  background: #0f1826;
+  border-color: var(--line);
+}
+
+.promo--teal .promo__icon,
+.promo--violet .promo__icon {
+  color: var(--orange-2);
+  background: rgba(255, 106, 0, 0.12);
+  border-color: rgba(255, 106, 0, 0.28);
+}
+
+/* leagues: one accent ramp instead of eight decorative gradients */
+.league__bar {
+  background: linear-gradient(180deg, var(--orange-2), var(--orange));
+  opacity: 0.9;
+}
+
+/* ---------- typography ---------- */
+
+h1,
+h2,
+h3,
+h4,
+.shead__title,
+.boost__title,
+.promo h3,
+.game__name,
+.mcard__team span {
+  letter-spacing: -0.02em;
+}
+
+.hero__title {
+  letter-spacing: -0.028em;
+}
+
+p,
+.hero__sub,
+.promo p,
+.streak__hint,
+.slip__empty p {
+  line-height: 1.6;
+}
+
+.hero__sub,
+.promo p,
+.streak__hint {
+  max-width: 68ch;
+}
+
+/* ---------- interaction states ---------- */
+
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--orange-2);
+  outline-offset: 2px;
+}
+
+:where(.btn, .odd, .pill, .btab, .seg button, .iconbtn, .roundbtn, .promo__cta, .mcard__star):active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.pill,
+.seg button,
+.btab,
+.nav__link,
+.lang button {
+  transition: background var(--base) var(--ease), color var(--base) var(--ease),
+    border-color var(--base) var(--ease), transform var(--fast) var(--ease);
+}
+
+.rail {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---------- panel transition (tab / filter / day switches) ---------- */
+
+.tabpanel {
+  animation: panelIn var(--slow) var(--ease) both;
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.live__body {
+  display: block;
+}
+
+/* smoother marquee: fewer seams, GPU layer */
+.ticker__track {
+  animation-duration: 64s;
+  will-change: transform;
+}
+
+.hero__copy {
+  animation-duration: 480ms;
+}
+
+/* ---------- mobile targets + 375px safety ---------- */
+
+@media (max-width: 880px) {
+  .iconbtn,
+  .roundbtn--sm {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .seg button,
+  .pill,
+  .odd,
+  .link,
+  .promo__cta {
+    min-height: 44px;
+  }
+
+  .link,
+  .promo__cta {
+    align-items: center;
+  }
+
+  .slip__remove {
+    width: 44px;
+    height: 44px;
+  }
+
+  .btab {
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 400px) {
+  .container {
+    padding-inline: 14px;
+  }
+
+  .hero__title {
+    font-size: clamp(32px, 9.2vw, 40px);
+  }
+
+  .live__odds {
+    grid-template-columns: repeat(3, 52px);
+  }
+
+  .live__league {
+    white-space: normal;
+  }
+}
+
+/* ---------- reduced motion, declared last so it wins ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal,
+  .tabpanel {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .ticker__track {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   OVERFLOW GUARD + REDUCED-MOTION CROSSFADE
+   ============================================================ */
+
+html,
+body {
+  overflow-x: clip;
+}
+
+@keyframes panelFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* People with motion sensitivity still get state feedback:
+   tabs crossfade, nothing translates. */
+@media (prefers-reduced-motion: reduce) {
+  .tabpanel {
+    animation-name: panelFade !important;
+    animation-duration: 220ms !important;
+    animation-timing-function: linear !important;
+  }
+
+  .reveal {
+    transition: opacity 160ms linear !important;
+  }
+
+  .game:hover,
+  .mcard:hover,
+  .promo:hover,
+  .btn:hover svg {
+    transform: none !important;
+  }
+}
