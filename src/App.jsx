@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { dict, LangContext } from "./i18n";
 import { BetSlipProvider } from "./betslip";
 import Header from "./components/Header";
@@ -32,7 +32,8 @@ export default function App() {
     }
   }, [lang]);
 
-  const value = useMemo(() => ({ lang, setLang, t: dict[lang] }), [lang]);
+  const t = useCallback((key) => dict[lang][key] ?? key, [lang]);
+  const value = useMemo(() => ({ lang, setLang, t }), [lang, t]);
 
   return (
     <LangContext.Provider value={value}>

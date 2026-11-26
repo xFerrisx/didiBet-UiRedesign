@@ -193,5 +193,9 @@ const en = {
 };
 
 export const dict = { es, en };
-export const LangContext = createContext({ lang: "es", setLang: () => {}, t: es });
+export const LangContext = createContext({
+  lang: "es",
+  setLang: () => {},
+  t: (key) => es[key] ?? key,
+});
 export const useLang = () => useContext(LangContext);
