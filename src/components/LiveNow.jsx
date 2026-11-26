@@ -1,48 +1,99 @@
 import { useEffect, useState } from "react";
-import { useLang } from "../i18n";
+import { useLang, L } from "../i18n";
 import { useBetSlip } from "../betslip";
-import { liveMatches, sports, teamName } from "../data";
-import { Crest, IconArrow, IconStar, Reveal, SectionHead } from "./Bits";
+import { featuredMatches, liveMatches, teamName } from "../data";
+import { impliedProbabilities, kickoffTime, useSportsFeed } from "../api/sports";
+import { Crest, IconArrow, IconRefresh, IconStar, ProbBar, Reveal, SectionHead } from "./Bits";
+
+const FILTERS = ["all", "in", "pre"];
+
+function MatchRow({ row, lang, t, isSelected, toggleItem }) {
+  const isLive = row.state === "in";
+  const probs = row.probs || impliedProbabilities(row.odds);
+  const kickoff = isLive ? row.clock : kickoffTime(row.start, lang);
+
+  return (
+    <div className={`live__row ${isLive ? "is-live" : ""}`}>
+      <div className="live__meta">
+        <span className={`live__clock ${isLive ? "" : "live__clock--pre"}`}>
+          {isLive && <i className="live-dot" />}
+          {kickoff || t("live.upcoming")}
+        </span>
+        <span className="live__league">{L(row.league, lang)}</span>
+      </div>
+
+      <div className="live__main">
+        <div className="live__teams">
+          {row.teams.map((team, i) => (
+            <div className="live__team" key={`${row.id}-${team.code}-${i}`}>
+              <Crest team={team} size={26} />
+              <span className="live__team-name">{teamName(team, lang)}</span>
+              <b className="live__score">{isLive ? row.score[i] : ""}</b>
+            </div>
+          ))}
+        </div>
+
+        <ProbBar
+          values={probs}
+          labels={row.labels}
+          title={`${t("live.consensus")} · ${t("live.home")} ${t("live.draw")} ${t("live.away")}`}
+        />
+      </div>
+
+      {row.odds ? (
+        <div className={`live__odds live__odds--${row.odds.length}`}>
+          {row.odds.map((price, i) => {
+            const id = `${row.id}-${i}`;
+            return (
+              <button
+                key={id}
+                className={`odd ${isSelected(id) ? "is-on" : ""}`}
+                onClick={() =>
+                  toggleItem({
+                    id,
+                    match: `${teamName(row.teams[0], lang)} — ${teamName(row.teams[1], lang)}`,
+                    market: `${L(row.market || {}, lang)} · ${row.labels[i]}`,
+                    odds: price,
+                    live: isLive,
+                  })
+                }
+                aria-pressed={isSelected(id)}
+              >
+                <span className="odd__label">{row.labels[i]}</span>
+                <span className="odd__price">{price.toFixed(2)}</span>
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+        <span className="live__noodds">—</span>
+      )}
+
+      <button className="iconbtn live__fav" aria-label={t("live.fav")}>
+        <IconStar width={16} height={16} />
+      </button>
+    </div>
+  );
+}
 
 export default function LiveNow() {
   const { t, lang } = useLang();
   const { toggleItem, isSelected } = useBetSlip();
-  const [rows, setRows] = useState(liveMatches);
-  const [flash, setFlash] = useState({});
-  const [sport, setSport] = useState("all");
+  const feed = useSportsFeed();
+  const [filter, setFilter] = useState("all");
+
+  const demo = feed.status === "error";
+  const live = demo ? liveMatches : feed.live;
+  const upcoming = demo ? featuredMatches : feed.upcoming;
+
+  const counts = { all: live.length + upcoming.length, in: live.length, pre: upcoming.length };
+  const rows =
+    filter === "in" ? live : filter === "pre" ? upcoming : [...live, ...upcoming];
 
   useEffect(() => {
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => {
-      const rowIndex = Math.floor(Math.random() * 3);
-      const oddIndex = Math.floor(Math.random() * 3);
-      const key = `${rows[rowIndex].id}-${oddIndex}`;
-      const dir = Math.random() < 0.5 ? "up" : "down";
-
-      setRows((prev) =>
-        prev.map((row, i) => {
-          if (i !== rowIndex) return row;
-          const next = [...row.odds];
-          const delta = (0.02 + Math.random() * 0.08) * (dir === "up" ? 1 : -1);
-          next[oddIndex] = Math.max(1.05, Number((next[oddIndex] + delta).toFixed(2)));
-          return { ...row, odds: next };
-        })
-      );
-      setFlash((prev) => ({ ...prev, [key]: dir }));
-      setTimeout(() => {
-        setFlash((prev) => {
-          const copy = { ...prev };
-          delete copy[key];
-          return copy;
-        });
-      }, 1100);
-    }, 3600);
-    return () => clearInterval(id);
+    if (filter === "in" && !live.length) setFilter("all");
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const visible =
-    sport === "all" ? rows : rows.filter((row) => row.sport === sport);
+  }, [live.length]);
 
   return (
     <section className="section container" id="live">
@@ -50,30 +101,40 @@ export default function LiveNow() {
         index="01"
         title={t("live.title")}
         meta={
-          <span className="chip chip--live">
-            <i className="live-dot" />
-            {rows.length} {t("live.badge")}
+          <span className={`chip chip--src ${demo ? "is-demo" : ""}`}>
+            <i className={demo ? "src-dot" : "live-dot"} />
+            {demo ? t("live.demo") : t("live.real")}
           </span>
         }
         action={
-          <a className="link" href="#featured">
-            {t("live.viewAll")}
-            <IconArrow width={15} height={15} />
-          </a>
+          <div className="shead__action">
+            <button
+              className="roundbtn roundbtn--sm"
+              onClick={feed.refresh}
+              aria-label={t("live.refresh")}
+              title={t("live.refresh")}
+            >
+              <IconRefresh width={15} height={15} className={feed.status === "refreshing" ? "is-spinning" : ""} />
+            </button>
+            <a className="link" href="#featured">
+              {t("live.viewAll")}
+              <IconArrow width={15} height={15} />
+            </a>
+          </div>
         }
       />
 
-      <div className="pills" role="tablist" aria-label="Deportes">
-        {sports.map((s) => (
+      <div className="pills" role="tablist" aria-label={t("a11y.sportsFilter")}>
+        {FILTERS.map((id) => (
           <button
-            key={s.id}
+            key={id}
             role="tab"
-            aria-selected={sport === s.id}
-            className={`pill ${sport === s.id ? "is-on" : ""}`}
-            onClick={() => setSport(s.id)}
+            aria-selected={filter === id}
+            className={`pill ${filter === id ? "is-on" : ""}`}
+            onClick={() => setFilter(id)}
           >
-            {lang === "en" ? s.en : s.es}
-            <em>{s.count}</em>
+            {t(`live.filter.${id}`)}
+            <em>{counts[id]}</em>
           </button>
         ))}
       </div>
@@ -84,65 +145,29 @@ export default function LiveNow() {
           <span className="live__head-odds">1 · X · 2</span>
         </div>
 
-        {visible.length === 0 && <p className="live__empty">—</p>}
+        {feed.status === "loading" && <p className="live__empty">{t("live.loading")}</p>}
 
-        {visible.map((row) => (
-          <div className="live__row" key={row.id}>
-            <div className="live__meta">
-              <span className="live__clock">
-                <i className="live-dot" />
-                {row.clock}
-              </span>
-              <span className="live__league">{row.league[lang]}</span>
-            </div>
+        {rows.length === 0 && feed.status !== "loading" && (
+          <p className="live__empty">{t("live.empty")}</p>
+        )}
 
-            <div className="live__teams">
-              {row.teams.map((team, i) => (
-                <div className="live__team" key={team.code}>
-                  <Crest team={team} size={26} />
-                  <span className="live__team-name">{teamName(team, lang)}</span>
-                  <b className="live__score">{row.score[i]}</b>
-                </div>
-              ))}
-            </div>
-
-            <div className={`live__odds live__odds--${row.odds.length}`}>
-              {row.odds.map((price, i) => {
-                const id = `${row.id}-${i}`;
-                const direction = flash[id];
-                return (
-                  <button
-                    key={id}
-                    className={`odd ${isSelected(id) ? "is-on" : ""} ${
-                      direction ? `is-${direction}` : ""
-                    }`}
-                    onClick={() =>
-                      toggleItem({
-                        id,
-                        match: `${teamName(row.teams[0], lang)} — ${teamName(
-                          row.teams[1],
-                          lang
-                        )}`,
-                        market: `${row.market[lang]} · ${row.labels[i]}`,
-                        odds: price,
-                        live: true,
-                      })
-                    }
-                    aria-pressed={isSelected(id)}
-                  >
-                    <span className="odd__label">{row.labels[i]}</span>
-                    <span className="odd__price">{price.toFixed(2)}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <button className="iconbtn live__fav" aria-label={t("live.fav")}>
-              <IconStar width={16} height={16} />
-            </button>
-          </div>
+        {rows.map((row) => (
+          <MatchRow
+            key={row.id}
+            row={row}
+            lang={lang}
+            t={t}
+            isSelected={isSelected}
+            toggleItem={toggleItem}
+          />
         ))}
       </Reveal>
+
+      <p className="feed-note">
+        {demo
+          ? `${t("live.error")} · ${t("live.demo")}`
+          : `${t("live.viewAllData")} · ${t("live.consensus")}`}
+      </p>
     </section>
   );
 }

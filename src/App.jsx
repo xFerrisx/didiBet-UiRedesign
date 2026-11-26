@@ -12,6 +12,7 @@ import CasinoRails from "./components/CasinoRails";
 import Rewards from "./components/Rewards";
 import Footer from "./components/Footer";
 import Betslip from "./components/Betslip";
+import BottomTabs from "./components/BottomTabs";
 import "./styles.css";
 
 export default function App() {
@@ -52,6 +53,7 @@ export default function App() {
           </main>
           <Footer />
           <Betslip />
+          <BottomTabs />
         </div>
       </BetSlipProvider>
     </LangContext.Provider>

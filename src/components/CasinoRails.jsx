@@ -59,14 +59,14 @@ export default function CasinoRails() {
               <button
                 className="roundbtn roundbtn--sm"
                 onClick={() => scroll(railRef, -1)}
-                aria-label="Anterior"
+                aria-label={t("a11y.prev")}
               >
                 <IconChevron dir="left" width={16} height={16} />
               </button>
               <button
                 className="roundbtn roundbtn--sm"
                 onClick={() => scroll(railRef, 1)}
-                aria-label="Siguiente"
+                aria-label={t("a11y.next")}
               >
                 <IconChevron width={16} height={16} />
               </button>
@@ -114,7 +114,7 @@ export default function CasinoRails() {
               <button
                 className="roundbtn roundbtn--sm"
                 onClick={() => scroll(liveRef, 1)}
-                aria-label="Siguiente"
+                aria-label={t("a11y.next")}
               >
                 <IconChevron width={16} height={16} />
               </button>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLang } from "../i18n";
+import { LANGS, useLang } from "../i18n";
 import { useBetSlip } from "../betslip";
 import { navItems } from "../data";
 import { IconMenu, IconPlus, IconSearch } from "./Bits";
@@ -27,7 +27,7 @@ export default function Header() {
           </span>
         </a>
 
-        <nav className={`nav ${menu ? "is-open" : ""}`} aria-label="Principal">
+        <nav className={`nav ${menu ? "is-open" : ""}`} aria-label={t("a11y.mainNav")}>
           {navItems.map((item) => (
             <a
               key={item.key}
@@ -42,21 +42,18 @@ export default function Header() {
         </nav>
 
         <div className="hdr__tools">
-          <div className="lang" role="group" aria-label="Idioma / Language">
-            <button
-              className={lang === "es" ? "is-on" : ""}
-              onClick={() => setLang("es")}
-              aria-pressed={lang === "es"}
-            >
-              ES
-            </button>
-            <button
-              className={lang === "en" ? "is-on" : ""}
-              onClick={() => setLang("en")}
-              aria-pressed={lang === "en"}
-            >
-              EN
-            </button>
+          <div className="lang" role="group" aria-label={t("a11y.lang")}>
+            {LANGS.map((item) => (
+              <button
+                key={item.id}
+                className={lang === item.id ? "is-on" : ""}
+                onClick={() => setLang(item.id)}
+                aria-pressed={lang === item.id}
+                title={item.name}
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
 
           <button className="iconbtn hdr__search" aria-label={t("header.search")}>

@@ -82,7 +82,7 @@ export default function Hero() {
         </div>
 
         <div className="hero__nav">
-          <button className="roundbtn" onClick={() => go(-1)} aria-label="Anterior">
+          <button className="roundbtn" onClick={() => go(-1)} aria-label={t("a11y.prev")}>
             <IconChevron dir="left" />
           </button>
           <div className="hero__dots">
@@ -95,7 +95,7 @@ export default function Hero() {
               />
             ))}
           </div>
-          <button className="roundbtn" onClick={() => go(1)} aria-label="Siguiente">
+          <button className="roundbtn" onClick={() => go(1)} aria-label={t("a11y.next")}>
             <IconChevron />
           </button>
         </div>

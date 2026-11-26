@@ -1,6 +1,6 @@
 import { useLang } from "../i18n";
 import { useBetSlip } from "../betslip";
-import { boostPick, comboPicks } from "../data";
+import { boostPick, comboMatch, comboPicks } from "../data";
 import { IconArrow, IconBolt, Reveal, SectionHead } from "./Bits";
 
 export default function Boost() {
@@ -12,7 +12,7 @@ export default function Boost() {
     comboPicks.forEach((pick) =>
       toggleItem({
         id: `combo-${pick.id}`,
-        match: pick.match,
+        match: comboMatch(pick, lang),
         market: pick.market[lang],
         odds: pick.odds,
       })
@@ -68,7 +68,7 @@ export default function Boost() {
                   <i />
                 </span>
                 <span className="combo__text">
-                  <b>{pick.match}</b>
+                  <b>{comboMatch(pick, lang)}</b>
                   <em>{pick.market[lang]}</em>
                 </span>
                 <span className="combo__odd">{pick.odds.toFixed(2)}</span>

@@ -1,12 +1,22 @@
 import { createContext, useContext } from "react";
 
 const es = {
+  "nav.home": "Inicio",
   "nav.sports": "Deportes",
   "nav.live": "En Vivo",
   "nav.casino": "Casino",
   "nav.liveCasino": "Casino en Vivo",
   "nav.esports": "E-Sports",
   "nav.promos": "Promociones",
+  "nav.slip": "Boleto",
+
+  "a11y.mainNav": "Principal",
+  "a11y.lang": "Idioma",
+  "a11y.prev": "Anterior",
+  "a11y.next": "Siguiente",
+  "a11y.close": "Cerrar",
+  "a11y.sportsFilter": "Filtrar partidos",
+
   "header.search": "Buscar",
   "header.balance": "Saldo demo",
   "header.deposit": "Depositar",
@@ -20,16 +30,35 @@ const es = {
   "hero.trust2": "BTC · USDT · PSE",
   "hero.trust3": "Soporte 24/7",
 
-  "live.title": "En vivo ahora",
+  "live.title": "Partidos en vivo",
   "live.badge": "partidos",
   "live.viewAll": "Ver todo",
   "live.market": "Ganador del partido",
   "live.fav": "Añadir a favoritos",
+  "live.filter.all": "Todos",
+  "live.filter.in": "En vivo",
+  "live.filter.pre": "Próximos",
+  "live.live": "EN VIVO",
+  "live.upcoming": "Próximo",
+  "live.loading": "Cargando partidos reales…",
+  "live.empty": "No hay partidos con este filtro",
+  "live.error": "No se pudieron cargar los datos en vivo",
+  "live.demo": "Datos de demostración",
+  "live.real": "Datos reales",
+  "live.consensus": "Consenso del mercado",
+  "live.estimated": "Estimación",
+  "live.updated": "Actualizado",
+  "live.refresh": "Actualizar",
+  "live.home": "Local",
+  "live.draw": "Empate",
+  "live.away": "Visitante",
+  "live.viewAllData": "Fuente: ESPN · cuotas de mercado",
 
   "featured.title": "Partidos destacados",
   "featured.today": "Hoy",
   "featured.tomorrow": "Mañana",
   "featured.viewAll": "Ver todos",
+  "featured.empty": "No hay más partidos próximos",
 
   "boost.title": "Impulso del día",
   "boost.improved": "Cuota mejorada",
@@ -97,12 +126,22 @@ const es = {
 };
 
 const en = {
+  "nav.home": "Home",
   "nav.sports": "Sports",
   "nav.live": "Live",
   "nav.casino": "Casino",
   "nav.liveCasino": "Live Casino",
   "nav.esports": "E-Sports",
   "nav.promos": "Promotions",
+  "nav.slip": "Betslip",
+
+  "a11y.mainNav": "Main",
+  "a11y.lang": "Language",
+  "a11y.prev": "Previous",
+  "a11y.next": "Next",
+  "a11y.close": "Close",
+  "a11y.sportsFilter": "Filter matches",
+
   "header.search": "Search",
   "header.balance": "Demo balance",
   "header.deposit": "Deposit",
@@ -116,16 +155,35 @@ const en = {
   "hero.trust2": "BTC · USDT · PSE",
   "hero.trust3": "24/7 support",
 
-  "live.title": "Live now",
+  "live.title": "Matches in play",
   "live.badge": "matches",
   "live.viewAll": "View all",
   "live.market": "Match winner",
   "live.fav": "Add to favourites",
+  "live.filter.all": "All",
+  "live.filter.in": "Live",
+  "live.filter.pre": "Upcoming",
+  "live.live": "LIVE",
+  "live.upcoming": "Upcoming",
+  "live.loading": "Loading real matches…",
+  "live.empty": "No matches for this filter",
+  "live.error": "Couldn't load live data",
+  "live.demo": "Sample data",
+  "live.real": "Live data",
+  "live.consensus": "Market consensus",
+  "live.estimated": "Estimate",
+  "live.updated": "Updated",
+  "live.refresh": "Refresh",
+  "live.home": "Home",
+  "live.draw": "Draw",
+  "live.away": "Away",
+  "live.viewAllData": "Source: ESPN · market odds",
 
   "featured.title": "Featured matches",
   "featured.today": "Today",
   "featured.tomorrow": "Tomorrow",
   "featured.viewAll": "View all",
+  "featured.empty": "No more upcoming matches",
 
   "boost.title": "Odds boost of the day",
   "boost.improved": "Boosted odds",
@@ -192,7 +250,150 @@ const en = {
   "slip.boosted": "Odds boosted by 10%",
 };
 
-export const dict = { es, en };
+const pt = {
+  "nav.home": "Início",
+  "nav.sports": "Esportes",
+  "nav.live": "Ao Vivo",
+  "nav.casino": "Cassino",
+  "nav.liveCasino": "Cassino ao Vivo",
+  "nav.esports": "E-Sports",
+  "nav.promos": "Promoções",
+  "nav.slip": "Bilhete",
+
+  "a11y.mainNav": "Principal",
+  "a11y.lang": "Idioma",
+  "a11y.prev": "Anterior",
+  "a11y.next": "Próximo",
+  "a11y.close": "Fechar",
+  "a11y.sportsFilter": "Filtrar partidas",
+
+  "header.search": "Buscar",
+  "header.balance": "Saldo demo",
+  "header.deposit": "Depositar",
+  "header.menu": "Abrir menu",
+  "header.all": "Tudo",
+
+  "ticker.label": "Ao vivo",
+
+  "hero.endsIn": "A oferta termina em",
+  "hero.trust1": "Saques em menos de 5 min",
+  "hero.trust2": "BTC · USDT · PSE",
+  "hero.trust3": "Suporte 24/7",
+
+  "live.title": "Partidas ao vivo",
+  "live.badge": "partidas",
+  "live.viewAll": "Ver tudo",
+  "live.market": "Vencedor da partida",
+  "live.fav": "Adicionar aos favoritos",
+  "live.filter.all": "Todas",
+  "live.filter.in": "Ao vivo",
+  "live.filter.pre": "Próximas",
+  "live.live": "AO VIVO",
+  "live.upcoming": "Próxima",
+  "live.loading": "Carregando partidas reais…",
+  "live.empty": "Nenhuma partida com este filtro",
+  "live.error": "Não foi possível carregar os dados ao vivo",
+  "live.demo": "Dados de demonstração",
+  "live.real": "Dados reais",
+  "live.consensus": "Consenso do mercado",
+  "live.estimated": "Estimativa",
+  "live.updated": "Atualizado",
+  "live.refresh": "Atualizar",
+  "live.home": "Casa",
+  "live.draw": "Empate",
+  "live.away": "Fora",
+  "live.viewAllData": "Fonte: ESPN · odds de mercado",
+
+  "featured.title": "Partidas em destaque",
+  "featured.today": "Hoje",
+  "featured.tomorrow": "Amanhã",
+  "featured.viewAll": "Ver todas",
+  "featured.empty": "Não há mais partidas próximas",
+
+  "boost.title": "Aumento do dia",
+  "boost.improved": "Odds turbinadas",
+  "boost.add": "Adicionar à aposta",
+  "boost.total": "Odds totais",
+  "boost.multi": "3 partidas, uma aposta",
+
+  "leagues.title": "Ligas populares",
+  "leagues.events": "eventos",
+  "leagues.viewAll": "Todas as ligas",
+
+  "promos.title": "Promoções",
+  "promos.cta": "Resgatar",
+
+  "casino.title": "Cassino",
+  "casino.games": "jogos",
+  "casino.viewAll": "Ver todos",
+  "casino.liveTitle": "Cassino ao vivo",
+  "casino.live": "AO VIVO",
+  "casino.liveViewAll": "Ver mesas",
+
+  "rewards.jackpot": "Jackpot acumulado",
+  "rewards.grows": "Cresce a cada segundo",
+  "rewards.play": "Jogar agora",
+  "rewards.streakTitle": "Sequência diária",
+  "rewards.streakDay": "Dia 3 de 7",
+  "rewards.streakHint": "Volte amanhã para manter sua sequência e desbloquear 500 giros grátis.",
+  "rewards.leaderTitle": "PowerBank · Top semanal",
+  "rewards.player": "Jogador",
+  "rewards.points": "Pontos",
+  "rewards.you": "Você",
+
+  "footer.tagline": "Apostas esportivas e cassino ao vivo. Jogue com responsabilidade.",
+  "footer.betting": "Apostas",
+  "footer.casino": "Cassino",
+  "footer.help": "Ajuda",
+  "footer.terms": "Termos e condições",
+  "footer.responsible": "Jogo responsável",
+  "footer.privacy": "Política de privacidade",
+  "footer.rules": "Regras de apostas",
+  "footer.faq": "Perguntas frequentes",
+  "footer.contact": "Contato",
+  "footer.limits": "Limites e autoexclusão",
+  "footer.age": "Apenas para maiores de 18 anos.",
+  "footer.demo": "Protótipo de design · nenhuma aposta é real.",
+  "footer.rights": "© 2026 didi.bet · Redesign de interface",
+
+  "slip.title": "Bilhete",
+  "slip.count": "seleções",
+  "slip.empty": "Seu bilhete está vazio",
+  "slip.emptyHint": "Toque em qualquer odd para adicionar sua primeira seleção.",
+  "slip.single": "Aposta simples",
+  "slip.multi": "Múltipla",
+  "slip.stake": "Valor da aposta",
+  "slip.boost": "Aumentar odds em 10%",
+  "slip.totalOdds": "Odds totais",
+  "slip.potential": "Retorno potencial",
+  "slip.place": "Fazer aposta",
+  "slip.clear": "Limpar bilhete",
+  "slip.remove": "Remover seleção",
+  "slip.demo": "SALDO DEMO",
+  "slip.toast": "Modo demo · nenhuma aposta foi feita",
+  "slip.added": "Adicionado ao bilhete",
+  "slip.boosted": "Odds aumentadas em 10%",
+};
+
+export const dict = { es, en, pt };
+
+export const LANGS = [
+  { id: "es", label: "ES", name: "Español" },
+  { id: "en", label: "EN", name: "English" },
+  { id: "pt", label: "PT", name: "Português" },
+];
+
+export const locales = { es: "es-CO", en: "en-US", pt: "pt-BR" };
+
+export const localeOf = (lang) => locales[lang] || locales.es;
+
+/** Pick a localized value from a `{ es, en, pt }` object. */
+export const L = (value, lang) => {
+  if (value == null) return "";
+  if (typeof value === "string") return value;
+  return value[lang] ?? value.es ?? value.en ?? "";
+};
+
 export const LangContext = createContext({
   lang: "es",
   setLang: () => {},

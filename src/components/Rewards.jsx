@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { useLang } from "../i18n";
+import { localeOf, useLang } from "../i18n";
 import { useBetSlip } from "../betslip";
 import { jackpots, leaderboard } from "../data";
 import { CountUp, IconArrow, IconBolt, IconCheck, Reveal } from "./Bits";
 
 export default function Rewards() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { notify } = useBetSlip();
   const [values, setValues] = useState(() => jackpots.map((item) => item.value));
 
@@ -95,7 +95,7 @@ export default function Rewards() {
                 <span className="board__track">
                   <i style={{ width: `${Math.round((row.points / top) * 100)}%` }} />
                 </span>
-                <b className="board__pts">{row.points.toLocaleString("es-CO")}</b>
+                <b className="board__pts">{row.points.toLocaleString(localeOf(lang))}</b>
               </li>
             ))}
           </ul>

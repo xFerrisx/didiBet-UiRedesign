@@ -3469,3 +3469,290 @@ svg {
     animation: none;
   }
 }
+
+/* ============================================================
+   LIVE FEED · MARKET CONSENSUS
+   ============================================================ */
+
+.live__main {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.live__clock--pre {
+  color: var(--txt);
+}
+
+.live__noodds {
+  min-width: 46px;
+  text-align: center;
+  color: var(--muted-2);
+}
+
+.probs {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+  max-width: 420px;
+  height: 20px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.probs__seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.probs__seg--0 {
+  background: linear-gradient(180deg, rgba(255, 106, 0, 0.45), rgba(255, 106, 0, 0.16));
+}
+
+.probs__seg--1 {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
+}
+
+.probs__seg--2 {
+  background: linear-gradient(180deg, rgba(91, 140, 255, 0.45), rgba(91, 140, 255, 0.16));
+}
+
+.probs__seg b {
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.probs__seg em {
+  font-style: normal;
+  font-family: var(--disp);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+}
+
+.probs--card {
+  max-width: none;
+  height: 18px;
+  margin: 2px 0 4px;
+}
+
+.chip--src {
+  border-color: rgba(34, 224, 107, 0.32);
+  background: rgba(34, 224, 107, 0.1);
+  color: #62eda0;
+  letter-spacing: 0.04em;
+}
+
+.chip--src.is-demo {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--muted);
+}
+
+.src-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.feed-note {
+  margin-top: 10px;
+  font-size: 10.5px;
+  color: var(--muted-2);
+  text-align: right;
+}
+
+.feed-empty {
+  padding: 24px 18px;
+  border: 1px dashed var(--line-2);
+  border-radius: 14px;
+  color: var(--muted);
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.is-spinning {
+  animation: feedspin 0.9s linear infinite;
+}
+
+@keyframes feedspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================
+   MOBILE BOTTOM TAB BAR
+   ============================================================ */
+
+.bottombar {
+  display: none;
+}
+
+@media (max-width: 880px) {
+  .bottombar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 65;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    background: rgba(6, 10, 17, 0.94);
+    backdrop-filter: blur(18px) saturate(150%);
+    border-top: 1px solid var(--line-2);
+    box-shadow: 0 -20px 44px -28px #000;
+  }
+
+  .btab {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 2px;
+    border-radius: 12px;
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+
+  .btab span {
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .btab.is-active {
+    color: var(--orange-2);
+    background: rgba(255, 106, 0, 0.13);
+  }
+
+  .btab:active {
+    transform: scale(0.96);
+  }
+
+  .btab__badge {
+    position: absolute;
+    top: 1px;
+    right: calc(50% - 21px);
+    display: grid;
+    place-items: center;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--orange);
+    color: #120c04;
+    font-family: var(--disp);
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .app {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .slip-fab {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .toast {
+    bottom: calc(132px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .feed-note {
+    text-align: left;
+  }
+}
+
+@media (max-width: 680px) {
+  .lang button {
+    padding: 0 6px;
+    font-size: 10px;
+  }
+
+  .live__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "meta meta"
+      "main odds"
+      "main fav";
+    align-items: start;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .live__meta {
+    grid-area: meta;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .live__main {
+    grid-area: main;
+  }
+
+  .live__odds {
+    grid-area: odds;
+    grid-template-columns: repeat(3, 56px);
+    gap: 5px;
+  }
+
+  .live__odds--2 {
+    grid-template-columns: repeat(2, 62px);
+  }
+
+  .live__fav {
+    grid-area: fav;
+    justify-self: end;
+  }
+
+  .live__noodds {
+    display: none;
+  }
+
+  .live__team {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .live__team-name {
+    font-size: 12.5px;
+  }
+
+  .odd {
+    padding: 6px 7px;
+  }
+
+  .probs {
+    height: 18px;
+  }
+
+  .probs__seg em {
+    font-size: 10px;
+  }
+
+  .probs__seg b {
+    display: none;
+  }
+}

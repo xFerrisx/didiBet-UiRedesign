@@ -50,6 +50,7 @@ export function CountUp({
   decimals = 0,
   duration = 1200,
   className = "",
+  locale = "es-CO",
 }) {
   const ref = useRef(null);
   const [display, setDisplay] = useState(0);
@@ -104,7 +105,7 @@ export function CountUp({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value]);
 
-  const formatted = display.toLocaleString("es-CO", {
+  const formatted = display.toLocaleString(locale, {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   });
@@ -133,6 +134,30 @@ export function Crest({ team, size = 28 }) {
     >
       {team.code}
     </span>
+  );
+}
+
+/* ---------- market consensus bar ---------- */
+export function ProbBar({ values, labels = [], title = "", className = "" }) {
+  if (!Array.isArray(values) || !values.length) return null;
+  const total = values.reduce((a, b) => a + b, 0) || 1;
+
+  return (
+    <div className={`probs ${className}`} title={title} aria-label={title} role="img">
+      {values.map((value, i) => {
+        const share = Math.round((value / total) * 100);
+        return (
+          <span
+            key={i}
+            className={`probs__seg probs__seg--${i}`}
+            style={{ width: `${share}%` }}
+          >
+            <b>{labels[i] ?? ""}</b>
+            <em>{share}%</em>
+          </span>
+        );
+      })}
+    </div>
   );
 }
 
@@ -195,4 +220,16 @@ export const IconLock = (p) => (
 );
 export const IconShield = (p) => (
   <S {...p}><path d="M12 3.5l7 2.5v5.5c0 4.2-2.9 7.3-7 9-4.1-1.7-7-4.8-7-9V6z" /></S>
+);
+export const IconHome = (p) => (
+  <S {...p}><path d="M4 10.5L12 4l8 6.5V20a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z" /></S>
+);
+export const IconGrid = (p) => (
+  <S {...p}><rect x="4" y="4" width="7" height="7" rx="1.6" /><rect x="13" y="4" width="7" height="7" rx="1.6" /><rect x="4" y="13" width="7" height="7" rx="1.6" /><rect x="13" y="13" width="7" height="7" rx="1.6" /></S>
+);
+export const IconGift = (p) => (
+  <S {...p}><path d="M4 11h16v9a1 1 0 01-1 1H5a1 1 0 01-1-1z" /><path d="M3 7.5h18V11H3z" /><path d="M12 7.5V21" /><path d="M12 7.5S10.5 3 8 3a2.2 2.2 0 000 4.5zM12 7.5S13.5 3 16 3a2.2 2.2 0 010 4.5z" /></S>
+);
+export const IconRefresh = (p) => (
+  <S {...p}><path d="M20 11a8 8 0 10-2.6 5.9" /><path d="M20 5v6h-6" /></S>
 );

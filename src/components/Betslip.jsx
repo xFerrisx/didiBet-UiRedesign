@@ -58,7 +58,7 @@ export default function Betslip() {
               {items.length} {t("slip.count")}
             </span>
           </div>
-          <button className="iconbtn" onClick={() => setOpen(false)} aria-label="Cerrar">
+          <button className="iconbtn" onClick={() => setOpen(false)} aria-label={t("a11y.close")}>
             <IconCross />
           </button>
         </header>
