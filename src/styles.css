@@ -4170,3 +4170,119 @@ body {
     transform: none !important;
   }
 }
+
+/* ============================================================
+   LIVE ROWS · SMALL-SCREEN STACK
+   The <=880px card layout put odds in a fixed side column while
+   .odd kept a 78px min-width from the same block, so the odds
+   grid overflowed its track and sat on top of the teams and the
+   consensus bar. Under 680px the row now stacks in one column:
+   meta / teams + consensus / odds, each full width.
+   ============================================================ */
+
+@media (max-width: 680px) {
+  .live__row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "meta"
+      "main"
+      "odds";
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 6px;
+  }
+
+  .live__meta {
+    grid-area: meta;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    min-width: 0;
+  }
+
+  .live__clock {
+    font-size: 13px;
+  }
+
+  .live__league {
+    min-width: 0;
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .live__main {
+    grid-area: main;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .live__odds,
+  .live__odds--2,
+  .live__odds--3 {
+    grid-area: odds;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
+  .live__odds--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .odd {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 10px;
+  }
+
+  .odd__label {
+    font-size: 9px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .odd__price {
+    font-size: 14px;
+  }
+
+  .probs {
+    max-width: none;
+    width: 100%;
+  }
+
+  .live__fav,
+  .live__noodds {
+    display: none;
+  }
+}
+
+/* filter pills: at 320px the three tabs needed 323px, so the last one
+   sat off-screen behind a silent horizontal scroll. Equal thirds fit. */
+@media (max-width: 400px) {
+  .pills {
+    flex-wrap: nowrap;
+    overflow-x: visible;
+    gap: 6px;
+  }
+
+  .pill {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 9px;
+    gap: 5px;
+    justify-content: center;
+  }
+
+  .pill em {
+    font-size: 9.5px;
+  }
+}
